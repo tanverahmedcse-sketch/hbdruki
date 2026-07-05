@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Ruki! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d6336c;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Animated Festive Love Background */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffdde1, #ff7eb3, #ffb199);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animation for the background */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Welcome Overlay */
+        #welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff0f3 0%, #ffccd5 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out;
+        }
+
+        #welcome-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 0 20px;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(214, 51, 108, 0.6);
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #b71c46;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.9);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+            color: #444;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        /* Love Letter Section */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.92);
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.2);
+            border-left: 6px solid var(--primary);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            text-align: left;
+            position: relative;
+        }
+
+        .love-letter p {
+            margin-bottom: 15px;
+        }
+
+        .love-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .media-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .media-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(214, 51, 108, 0.3);
+        }
+
+        .media-card img, .media-card video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .media-card p {
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #444;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            padding-bottom: 30px;
+        }
+
+        footer h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #b71c46;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+        }
+
+        /* Floating Festive Elements */
+        .festive-item {
+            position: fixed;
+            font-size: 1.8rem;
+            animation: floatUp linear infinite;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="welcome-screen">
+        <h1>A Special Surprise for My Beautiful Wife...</h1>
+        <button class="btn" onclick="enterSite()">Click to Open ❤️</button>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>Happy Birthday, My Beloved Bou! 🎂</h1>
+            <p>Today isn't just about celebrating the day you were born; it's about celebrating the day the world became a better place, and my life found its missing piece.</p>
+        </header>
+
+        <div class="love-letter">
+            <p>To my gorgeous <span class="highlight">Ruki</span>,</p>
+            <p>You are my greatest adventure, my safest place, and my favorite reason to smile. Every single day with you feels like a blessing. Watching you grow more incredible with each passing year is the greatest privilege of my life.</p>
+            <p>I promise to love you, annoy you, support you, and cherish you for all the birthdays to come. May this year bring you as much joy and happiness as you bring into my life every single day.</p>
+            <p>Here is a little glimpse of our beautiful journey together. <span class="highlight">I love you more than words can say.</span></p>
+        </div>
+
+        <div class="gallery">
+            <div class="media-card">
+                <img src="FirstHand.jpg" alt="A beautiful memory">
+                <p>"The moment my forever began. ❤️"</p>
+            </div>
+
+            <div class="media-card">
+                <img src="FirstRajshahi.jpeg" alt="Another beautiful memory">
+                <p>"Your smile is my favorite view in the whole world."</p>
+            </div>
+
+            <div class="media-card">
+                <video controls controlsList="nodownload">
+                    <source src="Utpakhi.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p>"Hearing your laugh makes everything perfect."</p>
+            </div>
+
+            <div class="media-card">
+                <video controls controlsList="nodownload">
+                    <source src="marvel girl.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p>"I always dreamed of watching Marvel with the love of my life. Dream achieved. 🦸❤️"</p>
+            </div>
+
+            <div class="media-card">
+                <img src="wedding.jpg" alt="A beautiful memory">
+                <p>"A ring, a promise, a lifetime with you."</p>
+            </div>
+            
+            <div class="media-card">
+                <img src="future.jpeg" alt="A beautiful memory">
+                <p>"My favorite dream isn't a place—it's a beautiful future with you. ❤️"</p>
+            </div>
+        </div>
+
+        <footer>
+            <h2>Forever Yours, Happy Birthday! ❤️🎉</h2>
+        </footer>
+    </div>
+
+    <script>
+        // Start music and reveal website
+        function enterSite() {
+            const music = document.getElementById('bg-music');
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const mainContent = document.getElementById('main-content');
+
+            // Play music
+            music.volume = 0.5; // Set volume to 50%
+            music.play();
+
+            // Hide welcome screen and show main content
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+            }, 1000);
+        }
+
+        // Generate floating festive items in the background
+        function createFestiveItems() {
+            // Mixed Love and Birthday emojis
+            const festiveIcons = ['❤️', '💖', '💕', '🎂', '✨', '🎈', '🎉', '🎁', '🌹'];
+            
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('festive-item');
+                item.innerText = festiveIcons[Math.floor(Math.random() * festiveIcons.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 5 + 6) + 's'; // Slower float (6 to 11 seconds)
+                document.body.appendChild(item);
+
+                // Remove item after animation to keep performance smooth
+                setTimeout(() => {
+                    item.remove();
+                }, 11000);
+            }, 600); // Generates a new item every 0.6 seconds
+        }
+
+        createFestiveItems();
+    </script>
+</body>
+</html>
